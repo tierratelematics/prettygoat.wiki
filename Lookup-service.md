@@ -11,7 +11,7 @@ import {Private, IProjection, IProjectionDefinition, Projection, LookupModel} fr
 @Private() //Don't expose the projection on the web since it contains sensitive data
 class UsersByAssetProjection implements IProjectionDefinition<LookupModel> {
 
-    define(tickScheduler:ITickScheduler):IProjection<LookupModel> {
+    define():IProjection<LookupModel> {
         return {
             name: "UsersByAsset",
             definition: {
@@ -53,7 +53,7 @@ class PositionsForUsersProjection implements IProjectionDefinition<any> {
     constructor(@inject("ILookup") private lookup: ILookup) {
     }
 
-    define(tickScheduler:ITickScheduler):IProjection<any> {
+    define():IProjection<any> {
         return {
             name: "PositionsForUsers",
             definition: {

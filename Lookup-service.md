@@ -39,7 +39,7 @@ import {ILookup, ILookupFactory} from "prettygoat";
 container.bind<ILookup>("ILookup").toDynamicValue(() => {
   let factory = container.get<ILookupFactory>("ILookupFactory");
   return factory.lookupFor<UsersByAssetProjection>("UsersByAsset");
-}).whenInjectInto(PositionsForUsersProjection);
+}).whenInjectedInto(PositionsForUsersProjection);
 ```
 
 And use it in a projection.

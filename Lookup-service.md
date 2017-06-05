@@ -72,7 +72,7 @@ class PositionsForUsersProjection implements IProjectionDefinition<any> {
             },
             split: {
               // Sync the projection to the lookup projection in order to guarantee split consistency
-              "AssetAssociated": (payload, event) => this.lookup.sync(event.timestamp),
+              "AssetAssociated": (payload, event) => this.lookup.sync(event.timestamp).then(() => payload.userId),
               "PositionReceived": (payload) => this.lookup.keysFor(payload.assetId)
             }
         };

@@ -15,13 +15,20 @@ class UsersByAssetProjection implements IProjectionDefinition<LookupModel> {
         return {
             name: "UsersByAsset",
             definition: {
-                $init: () => { return {}; },
-                "AssetRegistered": (state, event) => {
-                  state[event.assetId] = [];
+                $init: () => { 
+                  return {
+                    timestamp: null,
+                    lookup: {}
+                  };
+                },
+                "AssetRegistered": (state, payload, event) => {
+                  state.timestamp = event.timestamp;
+                  state.lookup[payload.assetId] = [];
                   return state;
                 },
-                "AssetAssociated": (state, event) => {
-                  state[event.assetId].push(event.userId);
+                "AssetAssociated": (state, payload, event) => {
+                  state.timestamp = event.timestamp;
+                  state.lookup[payload.assetId].push(payload.userId);
                   return state;
                 }
             }
@@ -64,7 +71,9 @@ class PositionsForUsersProjection implements IProjectionDefinition<any> {
                 }
             },
             split: {
-              "PositionReceived": (event) => this.lookup.keysFor(event.assetId)
+              // Sync the projection to the lookup projection in order to guarantee split consistency
+              "AssetAssociated": (payload, event) => this.lookup.sync(event.timestamp),
+              "PositionReceived": (payload) => this.lookup.keysFor(payload.assetId)
             }
         };
     }
